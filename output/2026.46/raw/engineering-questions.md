@@ -1,0 +1,6 @@
+# Engineering questions
+
+- **Runtime/config owner — PR #417:** The release changes the YAML default and loader fallback from 30 to 10 seconds, while the PR says no functional change. Is 10 seconds intended and deployed? Does the new value affect existing webhook subscriptions, or only subscriptions created after rollout? No migration, subscription handler, or config test in this repository answers this. Keep both public 30-second statements unchanged until answered. Evidence: `product/config/defaults.yaml`, `product/config/loader.ts`, `prs/PR-417/pr.md`, `docs/docs/configbridge/webhooks.md`, `docs/docs/troubleshooting.md`.
+- **Product/Engineering — Console progress:** Slack thread 1 claims Console monitoring, but TOL-233 is backlog and no Console implementation appears in the release diff. Did it ship? Do not document until code or release confirmation.
+- **Engineering — failure diagnostics:** Slack thread 2 asks about full logs; available source supports only the last-retry ERROR value. Where can customers access more detail, if anywhere? Do not invent a log location.
+- **API owner — #416:** Confirm client compatibility guidance for `partially_failed` and release rollout expectations; the OpenAPI enum and PR description support the new value, but API deployment policy is not included.

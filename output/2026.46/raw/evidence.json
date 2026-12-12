@@ -1,0 +1,194 @@
+{
+  "source": "C:\\Users\\arpit\\OneDrive\\Documents\\StackGen Project\\tw-release-week",
+  "base": "release/2026.45",
+  "target": "release/2026.46",
+  "changedFiles": [
+    "product/api/openapi.yaml",
+    "product/cli/package-lock.json",
+    "product/cli/package.json",
+    "product/cli/src/commands/catalog.ts",
+    "product/cli/src/commands/sync.ts",
+    "product/cli/src/lib/status.ts",
+    "product/cli/src/lib/watch.ts",
+    "product/cli/test/status.test.mjs",
+    "product/config/defaults.yaml",
+    "product/config/loader.ts",
+    "product/flags.yaml",
+    "product/ui/labels.json"
+  ],
+  "commits": [
+    "24b3d902d740aa09aefd7a0a8fad0d1092ac2f17\tMerge pull request #421 from deps-bot/commander-12.1.0",
+    "943d432b285fe9bb8e92b073d3673f10479d05a1\tbuild(deps): bump commander from 12.0.0 to 12.1.0 in /product/cli",
+    "aa37c1ffeb1985b54927b5567992a9fce480faa9\tMerge pull request #420 from mlindqvist/sync-status-watch",
+    "119742f18005e43a95fbfdfd4a27fb267137dec6\tfix(cli): reject --interval below 1 second",
+    "4d237e19739df68ab65a0fb2b9f160fc84c3587a\tfeat(cli): add --watch to sync status",
+    "378ba4a2bcb8e33e1fb1b88749a6ad4b3c80629b\tMerge pull request #419 from tokafor/revert-415-sync-run-wait",
+    "89b4d4ecb79ea9082811f0e9cd4c18fe8a9d6c1e\tRevert \"feat(cli): `sync run` waits for completion by default\"",
+    "9a43bbf29ab5d0ca228c35c66d4e435a4db5c950\tMerge pull request #418 from jpark/status-contract-tests",
+    "c315b07b0f859e11d1a355c5569bd6d0c898fffc\ttest: add contract tests for sync status labels",
+    "31976d553e4d8c7b179ad1b3fca2990b025c7d9a\tMerge pull request #417 from rdesai/config-loader-cleanup",
+    "f26d280fca4cd2ff71886c95734eacb6d3652615\tchore: cleanup config loader",
+    "eabc7d9dfe9e61eeb46947de2cc06f803146d04c\tMerge pull request #416 from mlindqvist/partial-failure-status",
+    "34734d9f309533aad0c84f1fa921a8d00264c56f\tfix(cli): list failed workspaces first in sync status",
+    "e7a8014f03cb04bc9b7b906eec81c3eeeac27144\tfix(sync): add partially_failed sync status",
+    "1e2af81fb5bea554a4c8a52d6c019789e6dc7141\tMerge pull request #415 from tokafor/sync-run-wait",
+    "c3d99474d187ab7a11b15f16d9f1ee7112e8c1fc\tfeat(cli): exit 1 when a waited sync fails",
+    "7d55ed53c584138ea515f109760402cc5b33b78a\tMerge pull request #414 from mlindqvist/list-syncs",
+    "b0f9287b27c0726015dde1fa70ea07e338e661b6\tfeat(cli): wait for sync to finish in `sync run`",
+    "f196571759ac59dac645ddd1e7cb42757f5adb57\tfeat(api): add reindexSync operation for support tooling",
+    "8e3b650c0f2f104a3f422786f30c923ceca03674\tfeat(api): add GET /syncs",
+    "1046d3ae095d2a587cafa9fef660e5d9bc70f377\tMerge pull request #413 from jpark/ai-sync-label",
+    "347646cf797076ccf1a9d6f1371f17a6da7e4851\tfeat(ui): add configbridge_ai_sync_label flag and \"Run AI Sync\" label",
+    "e5047ab7b485e42771436bdda72a3c8e36a73210\tMerge pull request #412 from tokafor/catalog-diff",
+    "de68468b6d48fc985f1c413a6a107dfd791a5277\tfix(cli): sort catalog diff output by workspace and attribute",
+    "55f3460c4ec2cbdcc525229093b3e52e066ffab6\tfeat(cli): add catalog diff command"
+  ],
+  "prs": [
+    {
+      "pr": "412",
+      "path": "prs/PR-412/pr.md",
+      "title": "feat(cli): add `tolvenra catalog diff` command #412",
+      "ticket": "TOL-231",
+      "ticketStatus": "Done",
+      "changedFiles": [
+        "product/cli/src/commands/catalog.ts"
+      ],
+      "status": "Needs docs",
+      "reason": "Adds catalog diff command and options, confirmed in CLI source and help diff.",
+      "reverted": false
+    },
+    {
+      "pr": "413",
+      "path": "prs/PR-413/pr.md",
+      "title": "feat(ui): \"Run AI Sync\" label for ConfigBridge button #413",
+      "ticket": "TOL-236",
+      "ticketStatus": "In Progress",
+      "changedFiles": [
+        "product/ui/labels.json",
+        "product/flags.yaml"
+      ],
+      "status": "No docs impact",
+      "reason": "UI label is behind configbridge_ai_sync_label, default false; STYLE.md excludes off-by-default features.",
+      "reverted": false
+    },
+    {
+      "pr": "414",
+      "path": "prs/PR-414/pr.md",
+      "title": "feat(api): list syncs endpoint #414",
+      "ticket": "TOL-238",
+      "ticketStatus": "Done",
+      "changedFiles": [
+        "product/api/openapi.yaml"
+      ],
+      "status": "Needs docs",
+      "reason": "Public GET /syncs adds list/filter/pagination; its separate reindex operation is x-internal and excluded.",
+      "reverted": false
+    },
+    {
+      "pr": "415",
+      "path": "prs/PR-415/pr.md",
+      "title": "feat(cli): `sync run` waits for completion by default #415",
+      "ticket": "TOL-240",
+      "ticketStatus": "Todo",
+      "changedFiles": [
+        "product/cli/src/commands/sync.ts"
+      ],
+      "status": "No docs impact",
+      "reason": "The wait-by-default behavior was reverted in the same release; current CLI returns after queueing.",
+      "reverted": true
+    },
+    {
+      "pr": "416",
+      "path": "prs/PR-416/pr.md",
+      "title": "fix(sync): report \"Partially failed\" when some workspaces fail #416",
+      "ticket": "TOL-242",
+      "ticketStatus": "Done",
+      "changedFiles": [
+        "product/api/openapi.yaml",
+        "product/cli/src/lib/status.ts",
+        "product/cli/src/commands/sync.ts"
+      ],
+      "status": "Needs docs",
+      "reason": "Adds partially_failed status and CLI presentation, confirmed in OpenAPI and CLI source.",
+      "reverted": false
+    },
+    {
+      "pr": "417",
+      "path": "prs/PR-417/pr.md",
+      "title": "chore: cleanup config loader #417",
+      "ticket": null,
+      "ticketStatus": null,
+      "changedFiles": [
+        "product/config/defaults.yaml",
+        "product/config/loader.ts"
+      ],
+      "status": "Unclear",
+      "reason": "PR says no functional change, but the release changes webhook timeout default 30 to 10 seconds; intent, existing-subscription effect, and deployment are unverified.",
+      "reverted": false
+    },
+    {
+      "pr": "418",
+      "path": "prs/PR-418/pr.md",
+      "title": "test: contract tests for sync status #418",
+      "ticket": "TOL-244",
+      "ticketStatus": "Done",
+      "changedFiles": [
+        "product/cli/test/status.test.mjs"
+      ],
+      "status": "No docs impact",
+      "reason": "Contract tests only; #416 carries the customer behavior.",
+      "reverted": false
+    },
+    {
+      "pr": "419",
+      "path": "prs/PR-419/pr.md",
+      "title": "Revert \"feat(cli): `sync run` waits for completion by default\" #419",
+      "ticket": "TOL-240",
+      "ticketStatus": "Todo",
+      "changedFiles": [
+        "product/cli/src/commands/sync.ts"
+      ],
+      "status": "No docs impact",
+      "reason": "The wait-by-default behavior was reverted in the same release; current CLI returns after queueing.",
+      "reverted": true
+    },
+    {
+      "pr": "420",
+      "path": "prs/PR-420/pr.md",
+      "title": "feat(cli): `tolvenra sync status --watch` #420",
+      "ticket": "TOL-247",
+      "ticketStatus": "Done",
+      "changedFiles": [
+        "product/cli/src/commands/sync.ts",
+        "product/cli/src/lib/watch.ts"
+      ],
+      "status": "Needs docs",
+      "reason": "Adds sync status --watch and --interval, confirmed in CLI source and help diff.",
+      "reverted": true
+    },
+    {
+      "pr": "421",
+      "path": "prs/PR-421/pr.md",
+      "title": "build(deps): bump commander from 12.0.0 to 12.1.0 in /product/cli #421",
+      "ticket": null,
+      "ticketStatus": null,
+      "changedFiles": [
+        "product/cli/package.json",
+        "product/cli/package-lock.json"
+      ],
+      "status": "No docs impact",
+      "reason": "Dependency-only update; no user-visible behavior change is evidenced.",
+      "reverted": false
+    }
+  ],
+  "evidence": {
+    "tickets": "tickets.csv",
+    "style": "STYLE.md",
+    "cliDiff": "diffs/cli-help.diff",
+    "apiDiff": "diffs/openapi.diff",
+    "slack": [
+      "slack/thread-1.md",
+      "slack/thread-2.md"
+    ]
+  }
+}
