@@ -1,0 +1,7 @@
+{
+  "source": "../tw-release-week",
+  "baseRef": "release/2026.45",
+  "targetRef": "release/2026.46",
+  "model": "gpt-5",
+  "output": "output/2026.46/raw"
+}

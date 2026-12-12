@@ -1,0 +1,11 @@
+{
+  "name": "stackgen-release-docs-pipeline",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "pipeline": "node pipeline/run.mjs",
+    "ai-draft": "node pipeline/ai-draft.mjs",
+    "validate": "node pipeline/validate.mjs"
+  },
+  "engines": { "node": ">=20" }
+}
